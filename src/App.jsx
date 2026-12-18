@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Coffee,
   Sparkles,
@@ -12,6 +12,10 @@ import {
   UtensilsCrossed,
   BookOpen,
 } from 'lucide-react';
+
+// Leave blank for local demo mode.
+// Once AWS API Gateway is ready, add VITE_API_URL in a .env file!
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 const MOODS = ['Tired', 'Stressed', 'Bored', 'Festive'];
 const TIMES = [5, 15, 30];
@@ -32,14 +36,6 @@ const INITIAL_HACKS = [
   },
   {
     id: '2',
-    title: 'Hot Haldi Doodh with Honey',
-    type: 'drink',
-    costInr: 20,
-    description: 'Warm milk, a pinch of turmeric, black pepper, and honey right before sleep.',
-    upvotes: 12,
-  },
-  {
-    id: '3',
     title: 'Toasted Bread + Butter + Sugar',
     type: 'snack',
     costInr: 10,
@@ -47,7 +43,7 @@ const INITIAL_HACKS = [
     upvotes: 24,
   },
   {
-    id: '4',
+    id: '3',
     title: '10-Min Window Stargaze + Lo-Fi',
     type: 'activity',
     costInr: 0,
@@ -101,25 +97,65 @@ export default function App() {
     description: '',
   });
 
-  const handleBrew = () => {
+  // Load community hacks from AWS Lambda + DynamoDB when API_URL is set
+  useEffect(() => {
+    if (!API_URL) return;
+    fetch(`${API_URL}/community`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setHacks(data);
+        }
+      })
+      .catch((err) => console.error('Using local hacks fallback:', err));
+  }, []);
+
+  const handleBrew = async () => {
     setLoading(true);
-    setTimeout(() => {
-      const picked =
-        FALLBACK_COMBOS[Math.floor(Math.random() * FALLBACK_COMBOS.length)];
-      setCombo({
-        ...picked,
-        estimatedCostInr: Math.min(picked.estimatedCostInr, budget === 0 ? 0 : budget),
-      });
+    try {
+      if (API_URL) {
+        const res = await fetch(`${API_URL}/brew`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mood, time, budget, items }),
+        });
+        const data = await res.json();
+        setCombo(data);
+      } else {
+        await new Promise((r) => setTimeout(r, 500));
+        const picked =
+          FALLBACK_COMBOS[Math.floor(Math.random() * FALLBACK_COMBOS.length)];
+        setCombo({
+          ...picked,
+          estimatedCostInr: Math.min(picked.estimatedCostInr, budget === 0 ? 0 : budget),
+        });
+      }
+    } catch (err) {
+      console.error('Brew fallback used:', err);
+      setCombo(FALLBACK_COMBOS[0]);
+    } finally {
       setLoading(false);
-    }, 600);
+    }
   };
 
-  const handleUpvote = (id) => {
+  const handleUpvote = async (id) => {
     if (upvotedIds.includes(id)) return;
     setHacks((prev) =>
-      prev.map((h) => (h.id === id ? { ...h, upvotes: h.upvotes + 1 } : h))
+      prev.map((h) => (h.id === id ? { ...h, upvotes: (h.upvotes || 0) + 1 } : h))
     );
     setUpvotedIds((prev) => [...prev, id]);
+
+    if (API_URL) {
+      try {
+        await fetch(`${API_URL}/upvote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+      } catch (err) {
+        console.error('Upvote sync failed:', err);
+      }
+    }
   };
 
   const handleCompleteChallenge = () => {
@@ -128,18 +164,40 @@ export default function App() {
     setChallengeCount((c) => c + 1);
   };
 
-  const handleAddHack = (e) => {
+  const handleAddHack = async (e) => {
     e.preventDefault();
     if (!newHack.title.trim() || !newHack.description.trim()) return;
-    const hack = {
-      id: String(Date.now()),
+
+    const payload = {
       title: newHack.title.trim(),
       type: newHack.type,
       costInr: Number(newHack.costInr) || 0,
       description: newHack.description.trim(),
-      upvotes: 1,
     };
-    setHacks((prev) => [hack, ...prev]);
+
+    try {
+      if (API_URL) {
+        const res = await fetch(`${API_URL}/community`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const saved = await res.json();
+        setHacks((prev) => [saved, ...prev]);
+      } else {
+        setHacks((prev) => [
+          { id: String(Date.now()), ...payload, upvotes: 1 },
+          ...prev,
+        ]);
+      }
+    } catch (err) {
+      console.error('Add hack fallback:', err);
+      setHacks((prev) => [
+        { id: String(Date.now()), ...payload, upvotes: 1 },
+        ...prev,
+      ]);
+    }
+
     setNewHack({ title: '', type: 'drink', costInr: 0, description: '' });
     setShowModal(false);
   };
