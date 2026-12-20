@@ -4,9 +4,8 @@
 Built for **Bharat Builds Tour: Winter Hacks (2026)** — budget-friendly winter drinks, snacks, and rituals under ₹100.
 
 ## Links
-- **Frontend:** `https://<YOUR-APP>.vercel.app`
+- **Frontend:** `https://cozy-cup-api.vercel.app/`
 - **Backend API:** `https://cozy-cup-s8u7.onrender.com`
-- **Demo Video:** `https://<YOUR-YOUTUBE-LINK>`
 
 ## Features
 - **Brew My Moment:** Pairs a drink, snack, and activity based on mood, time, budget (INR), and ingredients on hand.
