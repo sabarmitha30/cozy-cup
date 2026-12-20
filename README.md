@@ -1,19 +1,30 @@
-# Cozy Cup
+# Cozy Cup ☕❄️
 
-Your affordable winter comfort companion — built for **Bharat Builds Tour: Winter Hacks (Dec 17–20, 2026)**.
+**Warm moments, without the café bill.**  
+Built for **Bharat Builds Tour: Winter Hacks (2026)** — budget-friendly winter drinks, snacks, and rituals under ₹100.
 
-## What It Does
-- **Brew My Moment:** Recommends an affordable winter drink + snack + activity combo based on your mood, time, budget (₹), and items on hand.
-- **Cozy Wall:** A community board to share and upvote budget-friendly winter comfort hacks.
-- **Daily Cozy Challenge:** A simple daily prompt to slow down and enjoy the season.
+## Links
+- **Frontend:** `https://<YOUR-APP>.vercel.app`
+- **Backend API:** `https://cozy-cup-s8u7.onrender.com`
+- **Demo Video:** `https://<YOUR-YOUTUBE-LINK>`
 
-## AWS Stack
-- **Frontend:** React + Vite + Tailwind CSS (hosted on AWS Amplify)
-- **Backend:** AWS Lambda + API Gateway (HTTP API)
-- **Database:** Amazon DynamoDB
-- **AI:** Amazon Bedrock (with rule-based fallback)
+## Features
+- **Brew My Moment:** Pairs a drink, snack, and activity based on mood, time, budget (INR), and ingredients on hand.
+- **Cozy Wall:** 12 curated items with filters, **Read Recipe / View Ritual** modals, and live upvotes (`POST /upvote`).
+- **Share a Hack:** Modal to post new drinks, snacks, or activities (`POST /community`).
+- **Daily Ritual:** Simple mindfulness challenge counter.
 
-## Setup
+## Tech & AWS Integration
+- **Frontend:** React, Vite, Tailwind CSS, Lucide Icons
+- **Backend:** Node.js, Express, **AWS SDK v3** (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`)
+- **Endpoints:** `GET /`, `GET /community`, `POST /community`, `POST /upvote`, `POST /brew`
+
+> **Note:** Due to an AWS Free Plan console billing error (*"Unable to load"*), the live demo uses Vercel + Render with an in-memory fallback. The code is plug-and-play for **DynamoDB** via `DYNAMODB_ENDPOINT` and `VITE_API_URL`.
+
+## Run Locally
 ```bash
-npm install
-npm run dev
+# Backend
+cd server && npm install && npm start
+
+# Frontend (new terminal, root folder)
+npm install && npm run dev
