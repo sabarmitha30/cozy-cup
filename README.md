@@ -27,3 +27,6 @@ cd server && npm install && npm start
 
 # Frontend (new terminal, root folder)
 npm install && npm run dev
+
+## Credits
+- **AI Collaboration:** Built with assistance from **Gemini** for code refinement, AWS SDK v3 DynamoDB integration, debugging, and documentation.
