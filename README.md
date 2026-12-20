@@ -18,6 +18,9 @@ Built for **Bharat Builds Tour: Winter Hacks (2026)** — budget-friendly winter
 - **Backend:** Node.js, Express, **AWS SDK v3** (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`)
 - **Endpoints:** `GET /`, `GET /community`, `POST /community`, `POST /upvote`, `POST /brew`
 
+## Credits
+- **AI Collaboration:** Built with assistance from **Gemini** for code refinement, AWS SDK v3 DynamoDB integration, debugging, and documentation.
+
 > **Note:** Due to an AWS Free Plan console billing error (*"Unable to load"*), the live demo uses Vercel + Render with an in-memory fallback. The code is plug-and-play for **DynamoDB** via `DYNAMODB_ENDPOINT` and `VITE_API_URL`.
 
 ## Run Locally
@@ -27,6 +30,3 @@ cd server && npm install && npm start
 
 # Frontend (new terminal, root folder)
 npm install && npm run dev
-
-## Credits
-- **AI Collaboration:** Built with assistance from **Gemini** for code refinement, AWS SDK v3 DynamoDB integration, debugging, and documentation.
