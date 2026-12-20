@@ -81,6 +81,56 @@ let memoryHacks = [
     upvotes: 28,
   },
   {
+    id: '3',
+    title: 'Spiced Hot Cocoa in a Mug',
+    type: 'drink',
+    costInr: 25,
+    prepTime: '4 mins',
+    image:
+      'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80',
+    description:
+      'Velvety hot chocolate with a tiny pinch of cinnamon and sea salt.',
+    steps: [
+      'Heat 1 cup milk in a saucepan (or microwave for 90 seconds).',
+      'Whisk in 1 tbsp cocoa powder, 1 tbsp sugar, and a pinch of cinnamon.',
+      'Finish with a tiny pinch of salt to make the chocolate flavor pop.',
+    ],
+    upvotes: 29,
+  },
+  {
+    id: '4',
+    title: 'Haldi Doodh with Honey',
+    type: 'drink',
+    costInr: 20,
+    prepTime: '5 mins',
+    image:
+      'https://images.unsplash.com/photo-1649749919206-0f156f1dd92a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description: 'Golden comfort milk that warms you up right before bed.',
+    steps: [
+      'Simmer 1 cup milk with ¼ tsp turmeric and a pinch of black pepper.',
+      'Remove from heat and let it cool slightly for 1 minute.',
+      'Stir in 1 tsp honey (never boil honey) and sip slowly under a blanket.',
+    ],
+    upvotes: 21,
+  },
+  {
+    id: '5',
+    title: 'Filter Kaapi Froth Hack',
+    type: 'drink',
+    costInr: 15,
+    prepTime: '5 mins',
+    image:
+      'https://cdn.pixabay.com/photo/2016/11/29/04/31/caffeine-1867326_1280.jpg',
+    description:
+      'Café-style frothy South Indian coffee using just a jar or bottle.',
+    steps: [
+      'Mix 1 tsp instant coffee, 1 tsp sugar, and 1 tbsp warm water in a bottle.',
+      'Shake vigorously for 20 seconds until thick and foamy.',
+      'Pour steaming hot milk into a tumbler and top with your frothy foam.',
+    ],
+    upvotes: 42,
+  },
+  {
     id: '6',
     title: 'Cinnamon Butter-Sugar Toast',
     type: 'snack',
@@ -96,6 +146,38 @@ let memoryHacks = [
       'Toast on a low-flame tawa until golden and lightly caramelized.',
     ],
     upvotes: 31,
+  },
+  {
+    id: '8',
+    title: 'Cheesy Garlic Bread Tawa Style',
+    type: 'snack',
+    costInr: 35,
+    prepTime: '7 mins',
+    image:
+      'https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?q=80&w=1196&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description: 'Crispy bakery-style garlic toast made right on a regular pan.',
+    steps: [
+      'Mix softened butter with grated garlic and dried oregano.',
+      'Spread on bread slices, add a cheese slice or grated cheese.',
+      'Cover on a low-flame tawa for 3–4 minutes until melted and crisp.',
+    ],
+    upvotes: 38,
+  },
+  {
+    id: '9',
+    title: 'Warm Banana Elaichi Oats',
+    type: 'snack',
+    costInr: 25,
+    prepTime: '6 mins',
+    image:
+      'https://cdn.pixabay.com/photo/2026/07/15/12/08/12-08-06-3_1280.jpg',
+    description: 'Sweet, creamy porridge that feels like a hug in a bowl.',
+    steps: [
+      'Cook ½ cup oats in 1 cup milk for 3–4 minutes.',
+      'Mash half a ripe banana directly into the warm oats.',
+      'Top with sliced banana, crushed elaichi, and a few roasted nuts.',
+    ],
+    upvotes: 19,
   },
   {
     id: '10',
@@ -114,8 +196,58 @@ let memoryHacks = [
     ],
     upvotes: 26,
   },
+  {
+    id: '11',
+    title: '3-Line Winter Gratitude Journal',
+    type: 'activity',
+    costInr: 0,
+    prepTime: '5 mins',
+    image:
+      'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80',
+    description:
+      'Unwind your brain by writing just three tiny good moments from today.',
+    steps: [
+      'Grab any notebook and pen (no phone screens allowed).',
+      'Write: 1 thing that made you smile, 1 warm moment, and 1 thing you look forward to.',
+      'Close the notebook and take 3 slow, deep breaths.',
+    ],
+    upvotes: 18,
+  },
+  {
+    id: '12',
+    title: 'Nostalgic Playlist Time Machine',
+    type: 'activity',
+    costInr: 0,
+    prepTime: '20 mins',
+    image:
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+    description:
+      'Revisit the exact songs you loved in school and smile at how far you have come.',
+    steps: [
+      'Open your music app and search for 5 songs from your favourite school year.',
+      'Listen without skipping—notice the memories each track brings back.',
+      'Send one song link to an old friend with a short "remember this?" message.',
+    ],
+    upvotes: 33,
+  },
+  {
+    id: '13',
+    title: 'Candlelit Shadow Doodle Session',
+    type: 'activity',
+    costInr: 0,
+    prepTime: '15 mins',
+    image:
+      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
+    description:
+      'Zero skill required—just draw snowflakes, cups, or messy shapes in warm light.',
+    steps: [
+      'Set a single small candle or warm desk lamp beside a blank sheet of paper.',
+      'Draw whatever comes to mind—doodles, patterns, or your dream cozy room.',
+      'Keep the page tucked inside your favourite book as a winter bookmark.',
+    ],
+    upvotes: 22,
+  },
 ];
-
 // Initialize table & seed data in DynamoDB Local if enabled
 async function initDynamoDB() {
   if (!useDynamoDB) {
